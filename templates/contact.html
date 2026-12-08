@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Contact | NEXA.CINE{% endblock %}{% block content %}
+<section class="page-hero"><p class="eyebrow">LET'S CONNECT</p><h1>Tell us your <em>story.</em></h1><p>Have a date, idea or question? Send us a message and we'll get back to you.</p></section>
+<section class="section form-layout"><div class="contact-details"><p class="eyebrow">FIND US ONLINE</p><h2>Let's make it <em>cinematic.</em></h2><p>Instagram: <a href="https://instagram.com/nexa.cine" target="_blank" rel="noopener">@nexa.cine</a></p><p>Location: Adaspur, Cuttack, Odisha</p><p>For bookings, use the custom booking form so we receive all your event details.</p><a class="btn btn-outline" href="{{ url_for('book') }}">Go to booking form</a></div>
+<form class="form-card" method="post"><h2>Send an enquiry</h2><label>Your name<input name="name" required></label><label>Email address<input name="email" type="email" required></label><label>Phone number<input name="phone" type="tel"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn btn-gold" type="submit">Send message ↗</button></form></section>
+{% endblock %}

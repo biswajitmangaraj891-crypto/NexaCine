@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Portfolio | NEXA.CINE{% endblock %}{% block content %}
+<section class="page-hero"><p class="eyebrow">SELECTED STORIES</p><h1>Our <em>Portfolio</em></h1><p>A collection of moments, movements and memories. Replace these sample tiles with your own photographs and video links.</p></section>
+<section class="section portfolio-grid">
+  <div class="portfolio-tile tile-one"><span>01 / WEDDINGS</span><h3>Love in every frame</h3></div>
+  <div class="portfolio-tile tile-two"><span>02 / EVENTS</span><h3>Moments in motion</h3></div>
+  <div class="portfolio-tile tile-three"><span>03 / BRANDS</span><h3>Stories that stand out</h3></div>
+  <div class="portfolio-tile tile-four"><span>04 / PORTRAITS</span><h3>Made to be remembered</h3></div>
+  <div class="portfolio-tile tile-five"><span>05 / CINEMATIC REELS</span><h3>Feel the story</h3></div>
+  <div class="portfolio-tile tile-six"><span>06 / CELEBRATIONS</span><h3>Life, beautifully captured</h3></div>
+</section><section class="section center"><p class="section-copy">Have a project in mind?</p><a class="btn btn-gold" href="{{ url_for('book') }}">Let's plan your shoot ↗</a></section>
+{% endblock %}

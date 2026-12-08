@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-content">
+    <p class="eyebrow">CREATIVE PRODUCTION HOUSE</p>
+    <h1>Turning Moments Into<br><em>Timeless Stories</em></h1>
+    <p class="hero-copy">We create cinematic experiences through photography, videography,<br class="desktop"> and creative production that captivates audiences and elevates brands.</p>
+    <div class="hero-buttons"><a class="btn btn-gold" href="{{ url_for('book') }}">Book a Shoot <span>↗</span></a><a class="btn btn-outline" href="{{ url_for('portfolio') }}">▷ &nbsp; View Portfolio</a></div>
+    <div class="stats"><div><strong>100<span>+</span></strong><small>Moments captured</small></div><div><strong>4K</strong><small>Cinematic quality</small></div><div><strong>100<span>%</span></strong><small>Creative passion</small></div></div>
+  </div><div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
+</section>
+<section class="section intro-section"><p class="eyebrow">THE ART OF STORYTELLING</p><h2>Every frame has a <em>feeling.</em></h2><p class="section-copy">From intimate celebrations to bold brand stories, NEXA.CINE turns your vision into visuals worth remembering.</p></section>
+<section class="section services-preview"><div class="section-heading"><div><p class="eyebrow">WHAT WE CREATE</p><h2>Our <em>Services</em></h2></div><a class="text-link" href="{{ url_for('services') }}">Explore all services ↗</a></div>
+<div class="service-grid">{% for s in services %}<article class="service-card"><span class="service-icon">{{ loop.index|string|zfill if false else '%02d'|format(loop.index) }}</span><h3>{{ s.name }}</h3><p>{{ s.desc }}</p></article>{% endfor %}</div></section>
+<section class="booking-banner"><div><p class="eyebrow">YOUR STORY STARTS HERE</p><h2>Let's create something <em>timeless.</em></h2><p>Tell us about your event, idea or brand. We'll help shape the right shoot for you.</p></div><a class="btn btn-gold" href="{{ url_for('book') }}">Start your booking ↗</a></section>
+{% endblock %}

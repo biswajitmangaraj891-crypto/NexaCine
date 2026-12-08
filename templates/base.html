@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexa.Cine — Frames that speak. Cinematic reels, event coverage, photography and video editing.">
+  <title>{% block title %}NEXA.CINE | Frames That Speak{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Nexa.Cine logo" onerror="this.style.display='none'">
+    <span>Nexa<span class="gold">.</span>Cine<small>FRAMES THAT SPEAK</small></span>
+  </a>
+  <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <nav class="nav">
+    <a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('services') }}">Services</a>
+    <a href="{{ url_for('portfolio') }}">Portfolio</a><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('contact') }}">Contact</a>
+    {% if current_user %}<a href="{{ url_for('my_bookings') }}">My Bookings</a>{% endif %}
+    {% if is_admin %}<a href="{{ url_for('admin') }}">Dashboard</a>{% endif %}
+  </nav>
+  <div class="header-actions">
+    {% if current_user %}<span class="welcome">Hi, {{ current_user.split(' ')[0] }}</span><a class="btn btn-outline btn-small" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}<a class="login-link" href="{{ url_for('login') }}">Login</a><a class="btn btn-gold btn-small" href="{{ url_for('book') }}">Book a Shoot</a>{% endif %}
+  </div>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="footer-top">
+    <div><a class="footer-brand" href="{{ url_for('home') }}">NEXA<span class="gold">.</span>CINE</a><p>Frames that speak. We don't just create content,<br>we create experiences that people remember.</p></div>
+    <div><h4>Explore</h4><a href="{{ url_for('services') }}">Services</a><a href="{{ url_for('portfolio') }}">Portfolio</a><a href="{{ url_for('about') }}">About us</a></div>
+    <div><h4>Get in touch</h4><a href="https://instagram.com/nexa.cine" target="_blank" rel="noopener">@nexa.cine on Instagram</a><a href="{{ url_for('contact') }}">Send an enquiry</a><a href="{{ url_for('book') }}">Custom booking</a></div>
+  </div>
+  <div class="footer-bottom"><span>© {{ 2026 }} NEXA.CINE. All rights reserved.</span><span>SHOOT IT. EDIT IT. SHARE IT. WE MAKE IT CINEMATIC.</span></div>
+</footer>
+<a class="ig-float" href="https://instagram.com/nexa.cine" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>
